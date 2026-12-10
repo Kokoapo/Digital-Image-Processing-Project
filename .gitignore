@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Base compactada (publicada como release no GitHub)
+ft-DB.tar.gz
