@@ -16,6 +16,7 @@ results/                       gerado pelo notebook
 │   ├── automatic/             máscaras da segmentação automática
 │   └── manual/                máscaras do ground truth
 └── features/features.csv      vetores de características (seção 6)
+dist/                          ft-DB.tar.gz em partes de até 90 MB
 dip_project.ipynb
 ```
 
@@ -23,4 +24,10 @@ As imagens seguem o padrão `<CLASSID>-<SEQ>-<V1|V2>-<B|W>.png` (classe, instân
 
 ## Download da base
 
-O arquivo `ft-DB.tar.gz` é gerado pela célula "Compress the Database" do notebook e publicado na aba *Releases* do GitHub (ele não fica no repositório por causa do tamanho).
+A base compactada (`ft-DB.tar.gz`, cerca de 205 MB) fica em `dist/`, dividida em partes de até 90 MB, porque o GitHub não aceita arquivos acima de 100 MB. Baixe as três partes e junte-as:
+
+- **Windows (cmd):** `copy /b dist\ft-DB.tar.gz.part-00 + dist\ft-DB.tar.gz.part-01 + dist\ft-DB.tar.gz.part-02 ft-DB.tar.gz`
+- **Linux / macOS:** `cat dist/ft-DB.tar.gz.part-* > ft-DB.tar.gz`
+- **No notebook:** função `join_parts()`, da seção 1
+
+Depois, extraia com `tar -xzf ft-DB.tar.gz`. As partes são geradas pela célula "Compress the Database (tar.gz)" do notebook, e o resultado é sempre o mesmo para a mesma base.
