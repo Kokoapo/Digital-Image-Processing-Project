@@ -6,7 +6,7 @@ Projeto da disciplina de Processamento Digital de Imagens (PPGComp, UNIOESTE/UTF
 
 ```
 database/                      base de imagens (o que vai no ft-DB.tar.gz)
-├── apple/ banana/ ... guava/  uma pasta por classe com as imagens PNG
+├── apple/ banana/ ... guava/  uma pasta por classe com as imagens PNG (868 × 1156)
 ├── annotations/
 │   ├── annotations.xml        bounding boxes (CVAT)
 │   └── ground-truth.zip       polígonos do ground truth da segmentação (CVAT)
@@ -20,13 +20,13 @@ dist/                          ft-DB.tar.gz em partes de até 90 MB
 dip_project.ipynb
 ```
 
-As imagens seguem o padrão `<CLASSID>-<SEQ>-<V1|V2>-<B|W>.png` (classe, instância, ângulo de visão, fundo preto ou branco).
+As imagens têm 868 × 1156 pixels, reduzidas 4 vezes a partir das fotos originais (3472 × 4624); as anotações do CVAT continuam nas coordenadas das fotos originais. Elas seguem o padrão `<CLASSID>-<SEQ>-<V1|V2>-<B|W>.png` (classe, instância, ângulo de visão, fundo preto ou branco).
 
 ## Download da base
 
-A base compactada (`ft-DB.tar.gz`, cerca de 205 MB) fica em `dist/`, dividida em partes de até 90 MB, porque o GitHub não aceita arquivos acima de 100 MB. Baixe as três partes e junte-as:
+A base compactada (`ft-DB.tar.gz`, cerca de 24 MB) fica em `dist/`. O notebook divide o arquivo em partes de até 90 MB, porque o GitHub não aceita arquivos acima de 100 MB; com o tamanho atual da base, é uma parte só. Baixe as partes e junte-as:
 
-- **Windows (cmd):** `copy /b dist\ft-DB.tar.gz.part-00 + dist\ft-DB.tar.gz.part-01 + dist\ft-DB.tar.gz.part-02 ft-DB.tar.gz`
+- **Windows (cmd):** `copy /b dist\ft-DB.tar.gz.part-* ft-DB.tar.gz`
 - **Linux / macOS:** `cat dist/ft-DB.tar.gz.part-* > ft-DB.tar.gz`
 - **No notebook:** função `join_parts()`, da seção 1
 

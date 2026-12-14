@@ -226,3 +226,6 @@ __marimo__/
 ft-DB.tar.gz
 !dist/
 !dist/ft-DB.tar.gz.part-*
+
+# Pacote de entrega (PDF + notebook)
+submission/
